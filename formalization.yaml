@@ -1,0 +1,304 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Uniform Sub-Weyl Bounds for Periodic Twists of Hecke L-Series over ℚ(√2)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib establishing simultaneous uniform
+    critical-line sub-Weyl subconvexity and orthogonal-family mean-value estimates for all
+    unit-invariant periodic twists of the unramified unitary Hecke L-series over `R = ℤ[√2]`
+    (real quadratic field of discriminant eight).
+    The headline theorem `SubWeyl.raySubWeyl` constructs:
+    (1) an infinite-order unramified unitary Hecke character `ψ : Ideal R →*₀ ℂ` (witnessed on
+    every nonzero principal ideal `⟨z⟩` by `|x₁(z)|^{i λ} |x₂(z)|^{-i λ}` with `λ = π / log(1 + √2)`
+    and distinguished in every positive power on two ideals of norm `7`);
+    (2) principal ideal generators `g : NonzeroIdeal → R` (together with `0 < index I` and
+    `index ⟨z⟩ = |x₁(z)| |x₂(z)|`); and
+    (3) entire analytic continuations `L q a j : ℂ → ℂ` for every nonzero period ideal `q`, every
+    unit-invariant coefficient function `a : R ⧸ q → ℂ`, and every nonzero angular power `j : ℤ`,
+    agreeing with the absolutely convergent ideal series `∑_I a(g(I) mod q) ψ(I)^j N(I)^{-s}` on
+    `Re s > 1`.
+    For every classical van der Corput `A`/`B` exponent-pair word `w : Word` (starting from
+    `(0, 1)`, with central exponent `δ = w.pair.central = (k + l) / 2 - 1 / 4`) and every `ε > 0`,
+    there exists `D > 0` (independent of `q`, `j ≠ 0`, `t ∈ ℝ`, and the coefficients) such that
+    for `Q = N(q)` and `C = Q * (2 + |λ j - t|) * (2 + |-λ j - t|)`:
+    (a) `‖L q a j (1/2 + i t)‖ ≤ residueNorm q a * D * (√Q + C^δ) * C^ε` for every unit-invariant
+    `a : R ⧸ q → ℂ`; and
+    (b) `∑ i, ‖L q (a i) j (1/2 + i t)‖² ≤ (D * (√Q + C^δ) * C^ε)²` for every finite family
+    `a : Fin N → R ⧸ q → ℂ` of pairwise orthogonal unit-invariant residue functions of RMS norm
+    `≤ 1`.
+    Evaluating `w.pair.central` at classical `A`/`B` words yields strictly sub-Weyl exponents such
+    as `229 / 1392 = 1/6 - 1/464` (Phillips word) and `335509 / 2039436 < 229 / 1392` (a longer
+    word). For any fixed `α < 1/3`, whenever `Q ≤ C^α` (including the trivial modulus `Q = 1`
+    of Söhne, *J. Number Theory* 66, 1997, p. 227, and any fixed modulus `q`), the bound
+    `(√Q + C^δ) C^ε` strictly improves on the Weyl exponent `1/6` of Söhne and
+    Balkanova–Frolenkov–Wu (`arXiv:2108.12283v5`), even simultaneously for the Euclidean norm over
+    any finite orthogonal family; for `Q ≥ C^{2δ}` (for example `Q ≥ C^{335509/1019718}`), the
+    `√Q` term dominates and the sum of squares is `O_ε(Q C^ε)`.
+    `Challenge.lean` defines `Pair`, `Word`, `DiscEight.{R, u₀, x₁, x₂, NonzeroIdeal, index}`, and
+    all L-series, conductor, and estimate definitions directly on Mathlib interfaces (with a
+    deliberate `sorry` placeholder on `raySubWeyl` as required by the Comparator format); all 25
+    pure definitions and `raySubWeyl` are listed in `comparator.json` (with `Pair` and `Word`
+    compared transitively).
+    Scope boundary: the theorem applies to the fixed real quadratic ring `ℤ[√2]` (discriminant
+    eight), nonzero angular powers `j ≠ 0`, and subconvexity / mean-value bounds on `Re s = 1/2`;
+    discriminant uniformity across varying number fields, `j = 0`, and zero-free regions are out of
+    scope.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 75
+    self-contained internal modules under `SubWeylImpl/` with zero `sorry` in the verified
+    `Solution` development, zero `native_decide`, zero `_private` constants in `Challenge.lean`,
+    and strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11M41"
+    - "11L07"
+    - "11R42"
+    - "68V20"
+sources:
+  - title: "Sub-Weyl bounds with arbitrary periodic coefficients over the field of discriminant eight (TruthMines/Results/SubWeyl)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/f5a729dbdffe190d445d97eff659136476c3b9c4/TruthMines/Results/SubWeyl"
+    location: "GitHub repository tomato414941/truth-mines, commit f5a729dbdffe190d445d97eff659136476c3b9c4 (PR #1747, 2026-12-26 UTC)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Upstream Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) proving `raySubWeyl` across 75 self-contained modules. This
+      standalone submission packages that exact 75-module closure under MIT licensing and exposes
+      the audited Mathlib-only `Challenge.lean` specification.
+  - title: "An Upper Bound for Hecke Zeta-Functions with Groessencharacters"
+    type: paper
+    id: "doi:10.1006/jnth.1997.2167"
+    location: "Journal of Number Theory 66 (1997), p. 227"
+    authors:
+      - Peter Söhne
+    relationship: background
+    note: >-
+      Establishes the Weyl-exponent (`1/6`) hybrid subconvexity bound for Hecke zeta-functions
+      with Grössencharacters at trivial modulus.
+  - title: "Burgess-like subconvexity for GL_1"
+    type: paper
+    id: "arxiv:1604.08551"
+    location: "arXiv:1604.08551v6, p. 3 (before Theorem 1.1)"
+    authors:
+      - Han Wu
+    relationship: background
+    note: "Records Söhne's Weyl-exponent hybrid bound in analytic-conductor form."
+  - title: "On Weyl's Subconvex Bound for Cube-Free Hecke characters: Totally Real Case"
+    type: paper
+    id: "arxiv:2108.12283"
+    location: "arXiv:2108.12283v5, Theorem 1.1"
+    authors:
+      - Olga Balkanova
+      - Dmitry Frolenkov
+      - Han Wu
+    relationship: background
+    note: >-
+      Establishes the Weyl bound (`1/6`) at cube-free level over totally real fields; over `ℚ(√2)`,
+      our theorem obtains strictly sub-Weyl exponents `δ < 1/6` whenever `Q ≤ C^α` for any fixed
+      `α < 1/3` (including `Q = 1` and fixed modulus `q`), uniformly across all unit-invariant
+      periodic twists and finite orthogonal residue families.
+  - title: "Sub-Weyl subconvexity for Dirichlet L-functions to prime power moduli"
+    type: paper
+    id: "arxiv:1407.4100"
+    location: "arXiv:1407.4100v1, Theorems 1–2 and §6 (after (60))"
+    authors:
+      - Djordje Milićević
+    relationship: background
+    note: >-
+      Applies classical van der Corput `A`/`B` numerical exponent pairs to achieve sub-Weyl
+      subconvexity for Dirichlet L-functions to prime-power moduli.
+related_formalizations:
+  - id: "https://github.com/tomato414941/truth-mines/tree/f5a729dbdffe190d445d97eff659136476c3b9c4/TruthMines/Results/SubWeyl"
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 repository `tomato414941/truth-mines` at commit
+      `f5a729dbdffe190d445d97eff659136476c3b9c4` (PR #1747), carrying forward the exact 75-module
+      closure of `TruthMines.Results.SubWeyl.Solution` into the standalone `SubWeylImpl` library
+      under MIT licensing.
+status:
+  scope: >-
+    `Challenge.lean` declares the inductive types `Pair` and `Word` (compared transitively by
+    Comparator), all 25 audited pure definitions (`Pair.easy`, `Pair.A`, `Pair.B`, `Pair.central`,
+    `Word.pair`, `DiscEight.{R, u₀, x₁, x₂, NonzeroIdeal, index}`, `angleFreq`, `beta`, `absPower`,
+    `height`, `idealTerm`, `Coefficients`, `Invariant`, `residueNorm`, `rayTerm`, `Values`,
+    `Continues`, `rayBound`, `OrthogonalRows`, `Estimates`), and states `raySubWeyl` with a
+    deliberate `sorry` placeholder on the theorem statement as required by the Comparator
+    challenge/solution format. The verified `Solution.lean` development (together with the 75
+    internal modules under `SubWeylImpl/`) proves `raySubWeyl` with zero `sorry` (`sorry_count: 0`
+    refers to the verified `Solution` development), zero `native_decide`, zero `_private` constants
+    in `Challenge.lean`, and strictly the three standard Lean axioms (`propext`, `Classical.choice`,
+    `Quot.sound`). Out of scope: varying number fields (discriminant uniformity), `j = 0`, and
+    zero-free regions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof development and Lean 4 formalization
+        in tomato414941/truth-mines (commit f5a729dbdffe190d445d97eff659136476c3b9c4, PR #1747);
+        and (2) Antigravity agent sessions on 2026-12-26 carrying out standalone MIT packaging,
+        namespace isolation of the 75-module closure, Mathlib-only `Challenge.lean` and
+        `Solution.lean` packaging, live citation and Palomar Registry catalog checks, deterministic
+        hygiene auditing, and mechanical preflight verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that all 25 audited definitions, `Pair`, `Word`, and `raySubWeyl` in
+    Solution.lean match Challenge.lean using only the permitted standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`). Literature searches and prior-art checks are not verified by
+    Lean's kernel.
+fidelity:
+  divergences: >-
+    Three modeling and scope details deserve explicit disclosure:
+    (1) Concrete quadratic integer ring model: `DiscEight.R` is defined directly as
+    `QuadraticAlgebra ℤ 2 0` (`ℤ[X] / (X² - 2) ≅ ℤ[√2]`) with ideal norm `Submodule.cardQuot I`,
+    rather than via `NumberField.RingOfIntegers`; `raySubWeyl` explicitly proves ideal-norm
+    positivity, the principal ideal norm formula `index ⟨z⟩ = |x₁(z)| |x₂(z)|`, and principality
+    of every nonzero ideal (`∃ g, ∀ I, Ideal.span {g I} = I.val`).
+    (2) Universal word quantification: `raySubWeyl` proves the estimate uniformly for every finite
+    `A`/`B` word `w : Word` (with exponent `w.pair.central = (k + l) / 2 - 1 / 4`), rather than
+    hardcoding a single numerical pair; specific sub-Weyl rational values such as `229 / 1392` or
+    `335509 / 2039436` are direct evaluations of `w.pair.central` on classical words and are not
+    separately asserted as standalone theorems in `Challenge.lean`.
+    (3) Prior-art boundary: live queries against `https://data.palomar-registry.org/api/v1/results`
+    on 2026-12-26 across 4,677 entries / 3,496 projects for `sub-Weyl`, `Weyl`, `exponent pair`,
+    `Hecke`, and `subconvexity` found zero existing Palomar entries on sub-Weyl subconvexity for
+    Hecke L-series over real quadratic fields; exhaustive verification of global priority across
+    all published or unpublished literature is not claimed.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: SubWeyl
+  statements:
+    - source: "Exponent pair (k, l) structure"
+      lean: "SubWeyl.Pair"
+      module: Challenge
+      status: definition
+    - source: "Trivial exponent pair (0, 1)"
+      lean: "SubWeyl.Pair.easy"
+      module: Challenge
+      status: definition
+    - source: "van der Corput A-process on exponent pairs"
+      lean: "SubWeyl.Pair.A"
+      module: Challenge
+      status: definition
+    - source: "van der Corput B-process on exponent pairs"
+      lean: "SubWeyl.Pair.B"
+      module: Challenge
+      status: definition
+    - source: "Central-line subconvexity exponent (k + l)/2 - 1/4"
+      lean: "SubWeyl.Pair.central"
+      module: Challenge
+      status: definition
+    - source: "Finite word in the van der Corput A and B processes"
+      lean: "SubWeyl.Word"
+      module: Challenge
+      status: definition
+    - source: "Evaluation of an A/B word starting from (0, 1)"
+      lean: "SubWeyl.Word.pair"
+      module: Challenge
+      status: definition
+    - source: "Quadratic integer ring ℤ[√2] = QuadraticAlgebra ℤ 2 0"
+      lean: "SubWeyl.DiscEight.R"
+      module: Challenge
+      status: definition
+    - source: "Fundamental unit u₀ = 1 + √2"
+      lean: "SubWeyl.DiscEight.u₀"
+      module: Challenge
+      status: definition
+    - source: "First real embedding x₁(a + b √2) = a + √2 b"
+      lean: "SubWeyl.DiscEight.x₁"
+      module: Challenge
+      status: definition
+    - source: "Second real embedding x₂(a + b √2) = a - √2 b"
+      lean: "SubWeyl.DiscEight.x₂"
+      module: Challenge
+      status: definition
+    - source: "Subtype of nonzero ideals of ℤ[√2]"
+      lean: "SubWeyl.DiscEight.NonzeroIdeal"
+      module: Challenge
+      status: definition
+    - source: "Absolute ideal norm Submodule.cardQuot I"
+      lean: "SubWeyl.DiscEight.index"
+      module: Challenge
+      status: definition
+    - source: "Angular frequency π j / log u"
+      lean: "SubWeyl.angleFreq"
+      module: Challenge
+      status: definition
+    - source: "Purely imaginary Hecke character exponent i π j / log u"
+      lean: "SubWeyl.beta"
+      module: Challenge
+      status: definition
+    - source: "Complex power |x|^ρ off zero"
+      lean: "SubWeyl.absPower"
+      module: Challenge
+      status: definition
+    - source: "Normalized archimedean analytic conductor (2 + |λ j - t|)(2 + |-λ j - t|)"
+      lean: "SubWeyl.height"
+      module: Challenge
+      status: definition
+    - source: "Ordinary finite-part Hecke L-series summand ψ(I)^j N(I)^{-s}"
+      lean: "SubWeyl.idealTerm"
+      module: Challenge
+      status: definition
+    - source: "Periodic coefficient function on R ⧸ q"
+      lean: "SubWeyl.Coefficients"
+      module: Challenge
+      status: definition
+    - source: "Unit-invariance condition on R ⧸ q"
+      lean: "SubWeyl.Invariant"
+      module: Challenge
+      status: definition
+    - source: "Root mean square norm on the complete residue ring R ⧸ q"
+      lean: "SubWeyl.residueNorm"
+      module: Challenge
+      status: definition
+    - source: "Twisted ideal L-series summand a(g(I) mod q) ψ(I)^j N(I)^{-s}"
+      lean: "SubWeyl.rayTerm"
+      module: Challenge
+      status: definition
+    - source: "Family of twisted L-functions L q a j s"
+      lean: "SubWeyl.Values"
+      module: Challenge
+      status: definition
+    - source: "Entire analytic continuation of L q a j agreeing with the ideal series on Re s > 1 for j ≠ 0"
+      lean: "SubWeyl.Continues"
+      module: Challenge
+      status: definition
+    - source: "Simultaneous conductor bound (√Q + C^δ) C^ε"
+      lean: "SubWeyl.rayBound"
+      module: Challenge
+      status: definition
+    - source: "Pairwise orthogonal family of unit-invariant residue functions of RMS norm ≤ 1"
+      lean: "SubWeyl.OrthogonalRows"
+      module: Challenge
+      status: definition
+    - source: "Uniform critical-line individual and orthogonal-family estimates"
+      lean: "SubWeyl.Estimates"
+      module: Challenge
+      status: definition
+    - source: "Uniform sub-Weyl subconvexity and orthogonal-family bounds over ℤ[√2] for all A/B exponent-pair words"
+      lean: "SubWeyl.raySubWeyl"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."

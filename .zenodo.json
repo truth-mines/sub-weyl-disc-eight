@@ -1,0 +1,23 @@
+{
+  "title": "Uniform Sub-Weyl Bounds for Periodic Twists of Hecke L-Series over Q(sqrt(2))",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving uniform critical-line sub-Weyl subconvexity and orthogonal-family mean-value estimates for all unit-invariant periodic twists of the unramified unitary Hecke L-series over Z[sqrt(2)] (discriminant eight). For every classical van der Corput A/B exponent-pair word w (central exponent delta = (k + l)/2 - 1/4, including 229/1392 < 1/6 and 335509/2039436 < 229/1392) and every epsilon > 0, the entire continuations L q a j (j != 0) satisfy both individual and orthogonal-row bounds of size (sqrt(Q) + C^delta) C^epsilon uniformly in period ideal q, nonzero angular power j, and height t in R.",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "subconvexity",
+    "sub-Weyl bound",
+    "Hecke L-functions",
+    "exponent pairs",
+    "real quadratic field",
+    "analytic number theory",
+    "formal verification"
+  ]
+}

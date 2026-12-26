@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [
+    "SubWeyl.Pair.easy",
+    "SubWeyl.Pair.A",
+    "SubWeyl.Pair.B",
+    "SubWeyl.Pair.central",
+    "SubWeyl.Word.pair",
+    "SubWeyl.DiscEight.R",
+    "SubWeyl.DiscEight.u₀",
+    "SubWeyl.DiscEight.x₁",
+    "SubWeyl.DiscEight.x₂",
+    "SubWeyl.DiscEight.NonzeroIdeal",
+    "SubWeyl.DiscEight.index",
+    "SubWeyl.angleFreq",
+    "SubWeyl.beta",
+    "SubWeyl.absPower",
+    "SubWeyl.height",
+    "SubWeyl.idealTerm",
+    "SubWeyl.Coefficients",
+    "SubWeyl.Invariant",
+    "SubWeyl.residueNorm",
+    "SubWeyl.rayTerm",
+    "SubWeyl.Values",
+    "SubWeyl.Continues",
+    "SubWeyl.rayBound",
+    "SubWeyl.OrthogonalRows",
+    "SubWeyl.Estimates"
+  ],
+  "theorem_names": [
+    "SubWeyl.raySubWeyl"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
